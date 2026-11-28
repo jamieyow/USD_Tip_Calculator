@@ -1,0 +1,582 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USD Tip Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F4E8CF;
+    color: #743D2B;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    color: #743D2B;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #68765A;
+}
+
+.calculator {
+    background: #FFF9EC;
+    border: 2px solid #743D2B;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 6px 6px 0px #743D2B;
+}
+
+.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 23px;
+    color: #743D2B;
+    margin-bottom: 18px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label,
+.custom-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #743D2B;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid #B58B58;
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 0 14px;
+}
+
+.input-wrapper span {
+    font-size: 18px;
+    color: #C65D35;
+}
+
+.input-wrapper input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 18px;
+    background: transparent;
+    color: #743D2B;
+}
+
+.percentage-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.percentage-btn {
+    padding: 13px 5px;
+    border: 2px solid #C65D35;
+    border-radius: 8px;
+    background: #FFF9EC;
+    color: #743D2B;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.percentage-btn:hover,
+.percentage-btn.active {
+    background: #C65D35;
+    color: #FFFFFF;
+    border-color: #C65D35;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #B58B58;
+    background: #FFFFFF;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #743D2B;
+    outline-color: #C65D35;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 16px;
+    background: #68765A;
+    border: 2px solid #68765A;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.2s;
+}
+
+.calculate-btn:hover {
+    background: #526044;
+}
+
+.results {
+    background: #F4E8CF;
+    border: 1px solid #D9A441;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #743D2B;
+}
+
+.result-row:last-child {
+    margin-bottom: 0;
+}
+
+.total-row {
+    border-top: 2px solid #D9A441;
+    padding-top: 16px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #C65D35;
+}
+
+.history {
+    margin-top: 30px;
+    background: #FFF9EC;
+    border: 2px solid #743D2B;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 6px 6px 0px #743D2B;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.clear-btn {
+    background: #F4D6C1;
+    color: #743D2B;
+    border: 1px solid #C65D35;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.history-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #E5D4B8;
+}
+
+.history-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.history-details strong {
+    color: #C65D35;
+}
+
+.history-meta {
+    color: #68765A;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.empty-history {
+    text-align: center;
+    color: #A18B6C;
+    padding: 20px;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .calculator,
+    .history {
+        padding: 20px;
+    }
+
+    .percentage-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header h1 {
+        font-size: 34px;
+    }
+}
+ 
+   
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Tip Calculator</h1>
+        <p>Calculate your tip quickly and easily in USD</p>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="calculator">
+
+        <h2 class="section-title">Calculate Your Tip</h2>
+
+        <div class="input-group">
+            <label for="billAmount">Bill Amount (USD)</label>
+            <div class="input-wrapper">
+                <span>$</span>
+                <input type="number" id="billAmount"
+                    placeholder="Enter bill amount"
+                    min="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="input-group">
+
+            <label>Select Suggested Tip Percentage</label>
+
+            <div class="percentage-options">
+
+                <div class="percentage-options">
+
+    <button class="percentage-btn" data-percent="15">15%</button>
+
+    <button class="percentage-btn" data-percent="18">18%</button>
+
+    <button class="percentage-btn active" data-percent="20">20%</button>
+
+    <button class="percentage-btn" data-percent="25">25%</button>
+
+</div>
+            </div>
+
+            <label class="custom-label"
+                for="customPercent">
+                Custom Tip Percentage (%)
+            </label>
+
+            <input type="number"
+                id="customPercent"
+                class="custom-input"
+                value="20"
+                min="0"
+                step="0.01"
+                placeholder="Enter custom percentage">
+
+        </div>
+
+        <button class="calculate-btn" onclick="calculateTip()">
+            Calculate Tip
+        </button>
+
+        <!-- RESULTS -->
+        <div class="results">
+
+            <div class="result-row">
+                <span>Bill Amount:</span>
+                <strong id="resultBill">$0.00</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Tip Percentage:</span>
+                <strong id="resultPercent">20%</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Tip Amount:</span>
+                <strong id="resultTip">$0.00</strong>
+            </div>
+
+            <div class="result-row total-row">
+                <span>Total Amount:</span>
+                <strong id="resultTotal">$0.00</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history">
+
+        <div class="history-header">
+            <h2 class="section-title">Calculation History</h2>
+
+            <button class="clear-btn" onclick="clearHistory()">
+                Clear History
+            </button>
+        </div>
+
+        <div id="historyList">
+            <div class="empty-history">
+                No calculations yet.
+            </div>
+        </div>
+
+    </div>
+
+<!-- USER FEEDBACK -->
+<div class="feedback">
+
+    <h2 class="section-title">How Did You Like Our App?</h2>
+
+    <p class="feedback-description">
+        We would love to hear your thoughts!
+        Please rate your experience.
+    </p>
+
+    <label class="rating-label">Your Experience</label>
+
+    <div class="rating-options">
+        <button type="button" class="rating-btn" data-rating="1">1</button>
+        <button type="button" class="rating-btn" data-rating="2">2</button>
+        <button type="button" class="rating-btn" data-rating="3">3</button>
+        <button type="button" class="rating-btn" data-rating="4">4</button>
+        <button type="button" class="rating-btn" data-rating="5">5</button>
+    </div>
+
+    <p id="ratingText" class="rating-text">
+        Select a rating from 1 to 5
+    </p>
+
+    <label class="rating-label" for="feedbackComment">
+        Additional Comments
+    </label>
+
+    <textarea
+        id="feedbackComment"
+        class="feedback-input"
+        placeholder="Tell us what you think about our app..."
+        rows="4"></textarea>
+
+    <button type="button"
+        class="feedback-submit"
+        onclick="submitFeedback()">
+        Submit Feedback
+    </button>
+
+    <p id="feedbackMessage" class="feedback-message"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const billInput = document.getElementById("billAmount");
+const percentInput = document.getElementById("customPercent");
+
+let history = JSON.parse(
+    localStorage.getItem("tipHistory") || "[]"
+);
+
+// USD currency formatter
+function formatUSD(amount) {
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+    }).format(amount);
+}
+
+// Suggested percentage buttons
+document.querySelectorAll(".percentage-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".percentage-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        percentInput.value = this.dataset.percent;
+
+    });
+
+});
+
+// Update button selection when custom percentage changes
+percentInput.addEventListener("input", function() {
+
+    document.querySelectorAll(".percentage-btn")
+        .forEach(btn => {
+            btn.classList.toggle(
+                "active",
+                btn.dataset.percent === this.value
+            );
+        });
+
+});
+
+// Calculate tip
+function calculateTip() {
+
+    const bill = Number(billInput.value);
+    const percent = Number(percentInput.value);
+
+    if (
+        billInput.value.trim() === "" ||
+        !Number.isFinite(bill) ||
+        bill <= 0
+    ) {
+        alert("Please enter a valid bill amount.");
+        return;
+    }
+
+    if (
+        percentInput.value.trim() === "" ||
+        !Number.isFinite(percent) ||
+        percent < 0
+    ) {
+        alert("Please enter a valid tip percentage.");
+        return;
+    }
+
+    const tip = Math.round(bill * percent) / 100;
+    const total = Math.round((bill + tip) * 100) / 100;
+
+    // Display results
+    document.getElementById("resultBill").textContent =
+        formatUSD(bill);
+
+    document.getElementById("resultPercent").textContent =
+        percent + "%";
+
+    document.getElementById("resultTip").textContent =
+        formatUSD(tip);
+
+    document.getElementById("resultTotal").textContent =
+        formatUSD(total);
+
+    // Save calculation
+    const calculation = {
+        bill: bill,
+        percent: percent,
+        tip: tip,
+        total: total,
+        date: new Date().toLocaleString()
+    };
+
+    history.unshift(calculation);
+
+    // Keep latest 50 calculations
+    history = history.slice(0, 50);
+
+    localStorage.setItem("tipHistory", JSON.stringify(history));
+
+    displayHistory();
+
+}
+
+// Display history
+function displayHistory() {
+
+    const historyList = document.getElementById("historyList");
+
+    historyList.innerHTML = "";
+
+    if (history.length === 0) {
+
+        historyList.innerHTML =
+            '<div class="empty-history">No calculations yet.</div>';
+
+        return;
+    }
+
+    history.forEach(item => {
+
+        const historyItem = document.createElement("div");
+        historyItem.className = "history-item";
+
+        const details = document.createElement("div");
+        details.className = "history-details";
+
+        const bill = document.createElement("span");
+        bill.textContent = "Bill: " + formatUSD(item.bill);
+
+        const total = document.createElement("strong");
+        total.textContent = "Total: " + formatUSD(item.total);
+
+        details.append(bill, total);
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+
+        meta.textContent =
+            item.percent + "% tip (" +
+            formatUSD(item.tip) + ") • " + item.date;
+
+        historyItem.append(details, meta);
+        historyList.appendChild(historyItem);
+
+    });
+
+}
+
+// Clear history
+function clearHistory() {
+
+    if (confirm("Are you sure you want to clear all history?")) {
+
+        history = [];
+
+        localStorage.removeItem("tipHistory");
+
+        displayHistory();
+
+    }
+
+}
+
+// Load previous history
+displayHistory();
+
+</script>
+
+</body>
+</html>
